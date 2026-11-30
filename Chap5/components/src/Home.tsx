@@ -1,7 +1,27 @@
+import type { UserType } from './App';
+
 interface HomeProps {
-  label: string;
+  users?: UserType[];
 }
 
-export default function Home({ label }: HomeProps) {
-  return <div>{label}</div>;
+export default function Home({ users }: HomeProps) {
+  return (
+    <>
+      {users?.map((user) => {
+        return (
+          <div
+            key={user?.id}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              marginBottom: '10px',
+            }}>
+            <div>id: {user?.id}</div>
+            <div>title: {user?.title}</div>
+          </div>
+        );
+      })}
+    </>
+  );
 }
