@@ -1,4 +1,9 @@
-import type { UserType } from './App';
+export type UserType = {
+  userId: number;
+  id: number;
+  title: string;
+  body: string;
+};
 
 interface HomeProps {
   users?: UserType[];

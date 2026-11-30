@@ -1,26 +1,30 @@
-import { type ChangeEvent, useState } from 'react';
+import { type ChangeEvent, useEffect, useState } from 'react';
 import './App.css';
-import Home from './Home';
-
-export type UserType = {
-  userId: number;
-  id: number;
-  title: string;
-  body: string;
-};
+import Home, { type UserType } from './Home';
 
 function App() {
-  const [label, setLabel] = useState('');
+  const [id, setId] = useState('');
+  const [users, setUsers] = useState<UserType[]>();
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
-    setLabel(e.target.value);
+    setId(e.target.value);
   };
+
+  useEffect(() => {
+    const idToGet = `https://jsonplaceholder.typicode.com/posts/${id}`;
+    fetch(idToGet).then((result) => {
+      result.json().then((users) => {
+        console.log('users updated', users);
+        setUsers(Array.isArray(users) ? users : [users]);
+      });
+    });
+  }, [id]);
 
   return (
     <>
-      <input type="text" value={label} onChange={onChange} />
-      <Home label={label} />
+      id: <input type="text" value={id} onChange={onChange} />
+      <Home users={users} />
     </>
   );
 }
