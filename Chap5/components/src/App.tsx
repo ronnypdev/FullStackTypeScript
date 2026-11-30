@@ -1,30 +1,29 @@
-import { type ChangeEvent, useEffect, useState } from 'react';
+import { type ChangeEvent, useMemo, useState } from 'react';
 import './App.css';
-import Home, { type UserType } from './Home';
+import { type UserType } from './Home';
+import Awaitable from './Awaitable';
+
+async function fetchData(url: string) {
+  const response = await fetch(url);
+  const users = await response.json();
+  return (Array.isArray(users) ? users : [users]) as UserType[];
+}
 
 function App() {
   const [id, setId] = useState('');
-  const [users, setUsers] = useState<UserType[]>();
+
+  const idToGet = `https://jsonplaceholder.typicode.com/posts/${id}`;
+  const fetchPromise = useMemo(() => fetchData(idToGet), [idToGet]);
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
     setId(e.target.value);
   };
 
-  useEffect(() => {
-    const idToGet = `https://jsonplaceholder.typicode.com/posts/${id}`;
-    fetch(idToGet).then((result) => {
-      result.json().then((users) => {
-        console.log('users updated', users);
-        setUsers(Array.isArray(users) ? users : [users]);
-      });
-    });
-  }, [id]);
-
   return (
     <>
       id: <input type="text" value={id} onChange={onChange} />
-      <Home users={users} />
+      <Awaitable fetchPromise={fetchPromise} />
     </>
   );
 }
