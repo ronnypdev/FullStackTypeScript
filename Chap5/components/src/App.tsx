@@ -2,7 +2,6 @@ import { type ChangeEvent, useMemo, useState } from 'react';
 import './App.css';
 import { type UserType } from './Home';
 import Awaitable from './Awaitable';
-import DeferredValue from './DeferredValue';
 
 async function fetchData(url: string) {
   const response = await fetch(url);
@@ -23,9 +22,8 @@ function App() {
 
   return (
     <>
-      {/* id: <input type="text" value={id} onChange={onChange} />
-      <Awaitable fetchPromise={fetchPromise} /> */}
-      <DeferredValue />
+      id: <input type="text" value={id} onChange={onChange} />
+      <Awaitable fetchPromise={fetchPromise} />
     </>
   );
 }
