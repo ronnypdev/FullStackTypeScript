@@ -1,6 +1,8 @@
 import { useActionState } from 'react';
-import './App.css';
 import { useProfile } from './store/profile/ProfileHooks';
+import './App.css';
+import { ThemeDisplay } from './ThemeDisplay';
+import ThemeProvider from './ThemeContext';
 
 type Login = {
   email: string;
@@ -32,21 +34,9 @@ function App() {
   );
   return (
     <>
-      <form action={action}>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input type="email" name="email" id="email" />
-        </div>
-        <div>
-          <label htmlFor="password">Password</label>
-          <input type="password" name="password" id="password" />
-        </div>
-        <button type="submit" disabled={isPending}>
-          {isPending ? 'Loading...' : 'Submit'}
-        </button>
-        <br />
-        {profile && JSON.stringify(profile)}
-      </form>
+      <ThemeProvider>
+        <ThemeDisplay />
+      </ThemeProvider>
     </>
   );
 }
