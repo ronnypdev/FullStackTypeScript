@@ -2,7 +2,7 @@ import { type ChangeEvent, useMemo, useState } from 'react';
 import './App.css';
 import { type UserType } from './Home';
 import Awaitable from './Awaitable';
-import UserForm from './UserForm';
+import { OptimisticMessages } from './OptimisTicMessages';
 
 async function fetchData(url: string) {
   const response = await fetch(url);
@@ -25,7 +25,7 @@ function App() {
     <>
       {/* id: <input type="text" value={id} onChange={onChange} />
       <Awaitable fetchPromise={fetchPromise} /> */}
-      <UserForm />
+      <OptimisticMessages />
     </>
   );
 }
