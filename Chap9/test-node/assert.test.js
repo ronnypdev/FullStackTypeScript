@@ -34,3 +34,14 @@ test('deep strict equal, === across properties', () => {
     },
   );
 });
+
+test('not loose, ==', () => {
+  assert.notEqual(3, '2');
+});
+
+test('throws, ==', () => {
+  function thrower() {
+    throw new Error('Failure');
+  }
+  assert.throws(thrower);
+});
